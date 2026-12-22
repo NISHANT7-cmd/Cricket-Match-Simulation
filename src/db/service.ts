@@ -1,5 +1,6 @@
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
 import { db } from './index.ts';
+import { ensureSchema } from './ensureSchema.ts';
 import {
   battingScorecards,
   bowlingScorecards,
@@ -89,6 +90,7 @@ function dbError(label: string, error: unknown): Error {
 
 export async function getOrCreateUser(uid: string, email: string, displayName = '') {
   try {
+    await ensureSchema();
     const [row] = await db
       .insert(users)
       .values({ uid, email, displayName })
