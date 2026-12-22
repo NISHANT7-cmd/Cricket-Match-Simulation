@@ -339,9 +339,21 @@ export interface MatchDetailPayload {
 
 export async function apiJson<T>(url: string, init: RequestInit = {}): Promise<T> {
   const res = await authFetch(url, init);
-  const data = await res.json().catch(() => ({}));
+  const raw = await res.text().catch(() => '');
+  let data: Record<string, unknown> = {};
+  if (raw) {
+    try {
+      data = JSON.parse(raw) as Record<string, unknown>;
+    } catch {
+      data = {};
+    }
+  }
   if (!res.ok) {
-    throw new Error(typeof data.error === 'string' ? data.error : `Request failed (${res.status})`);
+    if (typeof data.error === 'string' && data.error.trim()) {
+      throw new Error(data.error);
+    }
+    const snippet = raw.replace(/\s+/g, ' ').trim().slice(0, 180);
+    throw new Error(snippet ? `Request failed (${res.status}): ${snippet}` : `Request failed (${res.status})`);
   }
   return data as T;
 }

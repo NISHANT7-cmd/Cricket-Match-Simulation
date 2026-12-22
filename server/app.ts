@@ -60,9 +60,11 @@ async function resolveUser(req: AuthRequest) {
   return getOrCreateUser(uid, email, name);
 }
 
-// Health check (no DB probe on startup)
+// Health check (no DB probe on startup, safe boolean flags only)
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true });
+  const dbConfigured = Boolean(process.env['DATABASE_URL'] || process.env['POSTGRES_URL'] || process.env['SQL_HOST']);
+  const firebaseProjectSet = Boolean(process.env['FIREBASE_PROJECT_ID'] || process.env['VITE_FIREBASE_PROJECT_ID']);
+  res.json({ ok: true, dbConfigured, firebaseProjectSet, runtime: process.version });
 });
 
 // Bootstrap authenticated user workspace (10 franchises + editable starter squads + Season 1)
@@ -1050,6 +1052,10 @@ app.post('/api/seasons/:id/reconcile', requireAuth, async (req: AuthRequest, res
 
 app.all('/api/*', (_req, res) => {
   res.status(404).json({ error: 'API route not found' });
+});
+
+app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  handleError(res, err, 'Internal server error');
 });
 
 export default app;

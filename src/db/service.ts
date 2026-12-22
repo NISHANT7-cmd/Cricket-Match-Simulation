@@ -64,7 +64,27 @@ export const DEFAULT_SEASON_RULES: SeasonRulesJson = {
 
 function dbError(label: string, error: unknown): Error {
   console.error(`[DB] ${label}:`, error);
-  return new Error('Database operation failed. Please try again.', { cause: error });
+  const hasDbConfig = Boolean(process.env['DATABASE_URL'] || process.env['POSTGRES_URL'] || process.env['SQL_HOST']);
+  if (!hasDbConfig) {
+    return new Error('Database is not configured. Set DATABASE_URL in your Vercel Environment Variables and redeploy.', { cause: error });
+  }
+  const errObj = (error as { code?: string; message?: string; cause?: { code?: string; message?: string } }) ?? {};
+  const code = errObj.code ?? errObj.cause?.code ?? '';
+  const msg = String(errObj.message ?? errObj.cause?.message ?? '').toLowerCase();
+
+  if (code === '42P01' || msg.includes('does not exist')) {
+    return new Error('Database tables are missing. Run: DATABASE_URL="your_url" npm run db:push', { cause: error });
+  }
+  if (code === '28P01' || msg.includes('password authentication failed')) {
+    return new Error('Database authentication failed. Check the username/password in DATABASE_URL.', { cause: error });
+  }
+  if (msg.includes('ssl') || msg.includes('self-signed') || msg.includes('certificate')) {
+    return new Error('Database SSL connection failed. Check ?sslmode=require in DATABASE_URL.', { cause: error });
+  }
+  if (code === 'ECONNREFUSED' || code === 'ENOTFOUND' || code === 'ETIMEDOUT' || msg.includes('timeout')) {
+    return new Error('Could not reach PostgreSQL database. Verify DATABASE_URL and network access.', { cause: error });
+  }
+  return new Error(`Database operation failed (${label}). Check Vercel Function logs for details.`, { cause: error });
 }
 
 export async function getOrCreateUser(uid: string, email: string, displayName = '') {
