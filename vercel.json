@@ -1,13 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm install",
+  "framework": null,
+  "installCommand": "npm install --include=dev --legacy-peer-deps",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
     "api/index.js": {
-      "maxDuration": 60,
-      "memory": 1024,
-      "includeFiles": "{firebase-applet-config.json,dist-server/app.mjs}"
+      "includeFiles": "firebase-applet-config.json"
     }
   },
   "rewrites": [
