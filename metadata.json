@@ -1,0 +1,6 @@
+{
+  "name": "CreaseHQ — IPL Simulation Engine",
+  "description": "Complete IPL Cricket Simulation and Tournament Management Platform with ball-by-ball engine, live captaincy controls, full scorecards, points table, leaderboards, playoffs, and multi-season PostgreSQL archives.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

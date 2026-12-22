@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars for scorecards and dense analytics grids */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+.pitch-turf-pattern {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(16, 185, 129, 0.08) 0px,
+    rgba(16, 185, 129, 0.08) 18px,
+    rgba(5, 150, 105, 0.14) 18px,
+    rgba(5, 150, 105, 0.14) 36px
+  );
+}
+
+.dark .pitch-turf-pattern {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(16, 185, 129, 0.1) 0px,
+    rgba(16, 185, 129, 0.1) 18px,
+    rgba(4, 120, 87, 0.18) 18px,
+    rgba(4, 120, 87, 0.18) 36px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
