@@ -6,7 +6,7 @@
   "outputDirectory": "dist",
   "functions": {
     "api/index.js": {
-      "includeFiles": "{firebase-applet-config.json,dist-server/**}"
+      "includeFiles": "{firebase-applet-config.json,api/_app.mjs}"
     }
   },
   "rewrites": [

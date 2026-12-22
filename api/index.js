@@ -1,4 +1,4 @@
-import app from '../dist-server/app.mjs';
+import app from './_app.mjs';
 
 export default function handler(req, res) {
   try {

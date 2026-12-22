@@ -2,6 +2,7 @@ node_modules/
 build/
 dist/
 dist-server/
+api/_app.mjs
 .vercel/
 coverage/
 .DS_Store

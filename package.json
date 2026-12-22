@@ -7,10 +7,10 @@
     "dev": "tsx server.ts",
     "start": "tsx server.ts",
     "build": "vite build && npm run build:api",
-    "build:api": "esbuild server/app.ts --bundle --platform=node --target=node22 --format=esm --packages=external --outfile=dist-server/app.mjs",
+    "build:api": "esbuild server/app.ts --bundle --platform=node --target=node22 --format=esm --packages=external --outfile=api/_app.mjs",
     "db:push": "drizzle-kit push --config src/db/drizzle.config.ts",
     "preview": "vite preview",
-    "clean": "rm -rf dist dist-server server.js",
+    "clean": "rm -rf dist dist-server api/_app.mjs server.js",
     "lint": "tsc --noEmit"
   },
   "engines": {

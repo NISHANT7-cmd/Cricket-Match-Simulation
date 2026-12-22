@@ -1,4 +1,3 @@
-import 'dotenv/config';
 import express from 'express';
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
 import { z } from 'zod';
